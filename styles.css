@@ -1517,9 +1517,8 @@ a.contact-value:hover {
   padding-top: 24px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
   font-size: 0.86rem;
   color: var(--text-muted);
 }
