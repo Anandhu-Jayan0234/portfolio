@@ -36,18 +36,32 @@
   }
 
   /* ---- Mobile Menu ---- */
+  const mobileBackdrop = document.getElementById("mobileBackdrop");
+
+  function setMobileMenuOpen(isOpen) {
+    if (!mobileMenuBtn || !mobileDrawer) return;
+    mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+    mobileDrawer.hidden = !isOpen;
+    if (mobileBackdrop) mobileBackdrop.hidden = !isOpen;
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  }
+
   if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener("click", () => {
       const expanded = mobileMenuBtn.getAttribute("aria-expanded") === "true";
-      mobileMenuBtn.setAttribute("aria-expanded", String(!expanded));
-      mobileDrawer.hidden = expanded;
+      setMobileMenuOpen(!expanded);
     });
 
+    if (mobileBackdrop) {
+      mobileBackdrop.addEventListener("click", () => setMobileMenuOpen(false));
+    }
+
     mobileDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        mobileMenuBtn.setAttribute("aria-expanded", "false");
-        mobileDrawer.hidden = true;
-      });
+      link.addEventListener("click", () => setMobileMenuOpen(false));
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768) setMobileMenuOpen(false);
     });
   }
 
@@ -81,6 +95,13 @@
       const target = link.getAttribute("href").slice(1);
       link.classList.toggle("active", target === currentId);
     });
+
+    if (mobileDrawer) {
+      mobileDrawer.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        const target = link.getAttribute("href").slice(1);
+        link.classList.toggle("active", target === currentId);
+      });
+    }
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -258,7 +279,10 @@
     });
   }
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
+    if (e.key === "Escape") {
+      closeModal();
+      setMobileMenuOpen(false);
+    }
   });
 
   /* ---- Copy to Clipboard ---- */

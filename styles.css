@@ -304,40 +304,163 @@ code {
 .mobile-menu-btn[aria-expanded="false"] .menu-close { display: none; }
 .mobile-menu-btn[aria-expanded="true"] .menu-open { display: none; }
 
+.mobile-backdrop {
+  position: fixed;
+  inset: 70px 0 0 0;
+  height: calc(100vh - 70px);
+  background: rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 98;
+  animation: fadeIn 0.2s ease;
+}
+
+[data-theme="light"] .mobile-backdrop {
+  background: rgba(9, 9, 11, 0.28);
+}
+
 .mobile-drawer {
-  border-top: 1px solid var(--border);
-  background: var(--bg-elevated);
+  position: fixed;
+  top: 80px;
+  left: 16px;
+  right: 16px;
+  z-index: 99;
+  padding: 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border-hover);
+  background:
+    radial-gradient(circle at 85% 0%, rgba(16, 185, 129, 0.14), transparent 55%),
+    rgba(17, 17, 20, 0.92);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  animation: drawerIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="light"] .mobile-drawer {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(5, 150, 105, 0.1), transparent 55%),
+    rgba(255, 255, 255, 0.94);
+  box-shadow: 0 24px 60px rgba(9, 9, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .mobile-nav-links {
-  padding-block: 16px 22px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
 }
 
 .mobile-nav-link {
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  color: var(--text-secondary);
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 14px;
+  border-radius: 13px;
+  color: var(--text);
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
 }
 
-.mobile-nav-link:hover {
+.mobile-nav-link:hover,
+.mobile-nav-link:active,
+.mobile-nav-link.active {
   background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.mobile-nav-idx {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-bright);
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  min-width: 30px;
+  text-align: center;
+}
+
+.mobile-nav-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.mobile-nav-arrow {
+  margin-left: auto;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.mobile-nav-link:hover .mobile-nav-arrow,
+.mobile-nav-link.active .mobile-nav-arrow {
+  color: var(--accent-bright);
+  transform: translateX(3px);
+}
+
+.mobile-drawer-footer {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mobile-social-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme="light"] .mobile-social-pill {
+  background: rgba(9, 9, 11, 0.03);
+}
+
+.mobile-social-pill:hover {
+  border-color: var(--border-hover);
   color: var(--text);
 }
 
-.mobile-drawer-meta {
-  display: flex;
-  gap: 18px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+.mobile-social-pill--accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
   color: var(--accent-bright);
-  padding-inline: 12px;
+}
+
+@media (min-width: 769px) {
+  .mobile-drawer,
+  .mobile-backdrop {
+    display: none !important;
+  }
 }
 
 /* Spotlight Hover Card Surface */
