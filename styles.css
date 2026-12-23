@@ -1732,6 +1732,16 @@ a.contact-value:hover {
   box-shadow: var(--shadow-lg);
 }
 
+/* Mobile Swipe Hint (hidden on desktop) */
+.mobile-swipe-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-bright);
+  margin: -18px 0 12px;
+  letter-spacing: 0.03em;
+}
+
 /* Scroll Reveal */
 .reveal {
   opacity: 0;
@@ -1784,6 +1794,10 @@ a.contact-value:hover {
 }
 
 @media (max-width: 768px) {
+  .container {
+    width: min(1160px, calc(100% - 32px));
+  }
+
   .nav-links,
   .nav-status {
     display: none;
@@ -1793,42 +1807,314 @@ a.contact-value:hover {
     display: inline-flex;
   }
 
+  .mobile-swipe-hint {
+    display: block;
+  }
+
+  /* Hero: compact editorial mobile layout */
   .hero {
-    padding-top: 48px;
+    padding-top: 30px;
+    padding-bottom: 34px;
   }
 
-  .section {
-    padding-block: 58px;
+  .hero-grid {
+    gap: 28px;
   }
 
-  .projects-grid,
-  .skills-grid {
-    grid-template-columns: 1fr;
+  .hero-title {
+    font-size: clamp(2.25rem, 9.5vw, 2.95rem);
   }
 
-  .experience-card,
-  .contact-card {
-    padding: 24px;
+  .hero-subtitle {
+    font-size: 1.2rem;
+    margin-top: 8px;
   }
 
-  .contact-form {
-    padding: 20px;
+  .hero-copy {
+    font-size: 0.94rem;
+    margin-top: 14px;
+    line-height: 1.6;
   }
 
+  .hero-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .hero-cta .btn {
+    padding: 11px 14px;
+    font-size: 0.88rem;
+  }
+
+  .hero-socials {
+    gap: 16px;
+    margin-top: 20px;
+  }
+
+  .portrait-wrap {
+    max-width: 300px;
+  }
+
+  .portrait-card {
+    border-radius: 20px;
+  }
+
+  .portrait-meta {
+    inset-inline: 12px;
+    bottom: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  /* Metrics: modern 2+1 bento grid instead of 3 stacked rows */
   .metrics-strip {
-    grid-template-columns: 1fr;
+    margin-top: 38px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    border: none;
   }
 
   .metric-item,
   .metric-item:first-child,
-  .metric-item:nth-child(3) {
-    padding: 20px 0;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+  .metric-item:last-child {
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
   }
 
   .metric-item:last-child {
-    border-bottom: none;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .metric-item:last-child .metric-label {
+    margin-top: 0;
+    text-align: right;
+    max-width: 58%;
+  }
+
+  .metric-value {
+    font-size: 1.35rem;
+  }
+
+  .metric-label {
+    font-size: 0.78rem;
+    line-height: 1.4;
+    margin-top: 4px;
+  }
+
+  /* Sections */
+  .section {
+    padding-block: 44px;
+  }
+
+  .section-header {
+    margin-bottom: 24px;
+  }
+
+  .section-header--split {
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.92rem;
+    margin-top: 8px;
+  }
+
+  /* Filter Bars: sleek single-row scrollable pill strip */
+  .filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+    padding: 4px;
+  }
+
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-btn,
+  .skill-filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 7px 13px;
+    font-size: 0.8rem;
+  }
+
+  /* Projects: horizontal snap-scroll carousel with peeking next card */
+  .projects-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 14px;
+    margin-inline: -16px;
+    padding: 4px 16px 12px;
+    scroll-padding-inline: 16px;
+  }
+
+  .projects-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-card {
+    flex: 0 0 84%;
+    max-width: 340px;
+    scroll-snap-align: start;
+  }
+
+  .project-visual {
+    height: 172px;
+  }
+
+  .project-body {
+    padding: 18px;
+    gap: 11px;
+  }
+
+  .project-title {
+    font-size: 1.15rem;
+  }
+
+  .project-desc {
+    font-size: 0.87rem;
+  }
+
+  /* Skills: compact 2-column bento grid with full-width feature cards */
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .skill-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .skill-card:nth-child(5),
+  .skill-card:nth-child(6),
+  .skill-card:nth-child(9),
+  .skill-card:nth-child(10) {
+    grid-column: 1 / -1;
+  }
+
+  .skill-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .skill-card h3 {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+
+  .skill-card .tech-tag {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* Experience Card: sleek mobile accent & tighter rhythm */
+  .experience-card {
+    padding: 20px;
+    border-radius: 18px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .exp-header {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .exp-role {
+    font-size: 1.28rem;
+  }
+
+  .exp-list {
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .exp-list li {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    padding-left: 16px;
+  }
+
+  /* Education Timeline: refined compact cards */
+  .timeline {
+    gap: 12px;
+    padding-left: 18px;
+  }
+
+  .timeline-dot {
+    left: -17px;
+    top: 22px;
+    width: 9px;
+    height: 9px;
+  }
+
+  .timeline-content,
+  .info-card {
+    padding: 16px 18px;
+    border-radius: 14px;
+  }
+
+  .timeline-content h3,
+  .info-card h3 {
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  .timeline-content p {
+    font-size: 0.84rem;
+  }
+
+  /* Contact Card */
+  .contact-card {
+    padding: 20px;
+    gap: 24px;
+    border-radius: 18px;
+  }
+
+  .contact-details {
+    margin-top: 20px;
+    gap: 12px;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    word-break: break-word;
+  }
+
+  .contact-form {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-top: 10px;
+    padding-bottom: 30px;
   }
 }
 
