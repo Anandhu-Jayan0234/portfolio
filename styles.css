@@ -1534,6 +1534,10 @@ code {
   padding-bottom: 0;
 }
 
+.contact-row > div {
+  min-width: 0;
+}
+
 .contact-value {
   display: block;
   font-weight: 500;
@@ -1547,6 +1551,7 @@ a.contact-value:hover {
 }
 
 .copy-btn {
+  flex-shrink: 0;
   padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid var(--border);
@@ -2101,7 +2106,11 @@ a.contact-value:hover {
     gap: 12px;
   }
 
-  .contact-value {
+  .contact-row > div {
+  min-width: 0;
+}
+
+.contact-value {
     font-size: 0.9rem;
     word-break: break-word;
   }
@@ -2115,6 +2124,122 @@ a.contact-value:hover {
   .site-footer {
     padding-top: 10px;
     padding-bottom: 30px;
+  }
+}
+
+/* Ultra-small phones (320px – 400px) */
+@media (max-width: 400px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .mobile-drawer {
+    left: 12px;
+    right: 12px;
+    padding: 10px;
+  }
+
+  .mobile-drawer-footer {
+    gap: 6px;
+  }
+
+  .mobile-social-pill {
+    padding: 9px 4px;
+    font-size: 0.68rem;
+    gap: 4px;
+  }
+
+  .hero-cta {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .metrics-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-item:last-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .metric-item:last-child .metric-label {
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .projects-grid {
+    margin-inline: -12px;
+    padding-inline: 12px;
+    scroll-padding-inline: 12px;
+  }
+
+  .project-card {
+    flex: 0 0 88%;
+  }
+
+  .project-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mock-match {
+    padding: 7px 8px;
+    font-size: 0.66rem;
+  }
+
+  .mock-threat-top {
+    gap: 8px;
+  }
+
+  .mock-usb-tag {
+    font-size: 0.6rem;
+    padding: 2px 6px;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-card,
+  .contact-card {
+    padding: 16px;
+  }
+
+  .contact-form {
+    padding: 14px;
+  }
+
+  .contact-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .contact-row > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .contact-row > div {
+  min-width: 0;
+}
+
+.contact-value {
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+  }
+
+  .copy-btn {
+    padding: 5px 12px;
+  }
+
+  .modal-panel {
+    padding: 20px;
   }
 }
 
