@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anandhu Jayan — Software Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Anandhu Jayan, a Software Developer from Ernakulam, Kerala specializing in React, Next.js, TypeScript, Node.js, real-time WebSockets, DevOps, and web application security."
+  />
+  <meta name="author" content="Anandhu Jayan" />
+  <meta property="og:title" content="Anandhu Jayan — Software Developer" />
+  <meta
+    property="og:description"
+    content="Full-stack Software Developer building reliable, real-time, and secure web applications."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' fill='%2310b981' font-family='monospace' font-size='28' font-weight='700'%3EAJ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Top scroll progress hairline -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Ambient background layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--mid" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Anandhu Jayan home">
+        <span class="brand-mark">AJ</span><span class="brand-dot">.</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <svg class="menu-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+          <svg class="menu-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <nav class="container mobile-nav-links" aria-label="Mobile navigation">
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#education" class="mobile-nav-link">Education</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <div class="mobile-drawer-meta">
+          <a href="https://github.com/Anandhu-Jayan0234" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://linkedin.com/in/anandhujayan" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero container" id="top">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <h1 class="hero-title">
+            Anandhu Jayan<span class="accent">.</span>
+            <span class="hero-subtitle">Building real-time, secure web platforms.</span>
+          </h1>
+
+          <p class="hero-copy">
+            Full-stack Software Developer with hands-on experience in <strong>JavaScript</strong>,
+            <strong>TypeScript</strong>, <strong>Python</strong>, <strong>React</strong>,
+            <strong>Node.js/Express.js</strong>, and <strong>MySQL</strong>. Focused on REST APIs,
+            WebSocket-driven real-time systems, CI/CD automation with Docker &amp; GitHub Actions,
+            and web application security.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Work</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/Anandhu-Jayan0234" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://linkedin.com/in/anandhujayan" target="_blank" rel="noopener noreferrer" class="social-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.83v1.64h.05c.53-1 1.84-2.06 3.79-2.06C21.72 8.58 22 11.2 22 14.6V21h-4v-5.67c0-1.35-.02-3.09-1.88-3.09-1.88 0-2.17 1.47-2.17 2.99V21h-4V9z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+            <a href="mailto:anandhujayan0234@gmail.com" class="social-link">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="m3 7 9 6 9-6"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right-hand Portrait Card -->
+        <aside class="hero-panel reveal reveal-delay-1" aria-label="Portrait of Anandhu Jayan">
+          <div class="portrait-wrap">
+            <div class="portrait-glow" aria-hidden="true"></div>
+            <div class="portrait-card spotlight">
+              <img
+                src="image.png"
+                alt="Anandhu Jayan, Software Developer"
+                class="portrait-img"
+                loading="eager"
+                decoding="async"
+              />
+              <div class="portrait-overlay" aria-hidden="true"></div>
+              <div class="portrait-meta">
+                <div>
+                  <div class="portrait-name">Anandhu Jayan</div>
+                  <div class="portrait-role">Software Developer &middot; Kerala</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Impact Metrics Strip -->
+      <div class="metrics-strip reveal reveal-delay-2">
+        <div class="metric-item">
+          <div class="metric-value">2025<span class="accent">–Now</span></div>
+          <div class="metric-label">Software Developer at Trivionex AI Solutions</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">Full-Stack<span class="accent">.</span></div>
+          <div class="metric-label">React 19, Next.js 16, Express, MySQL, Docker &amp; CI/CD</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-value">B.Tech<span class="accent"> CSE</span></div>
+          <div class="metric-label">University College of Engineering, Thodupuzha (2021–2025)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section container" id="experience">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">01 / Experience</p>
+        <h2 class="section-title">Professional Work</h2>
+        <p class="section-subtitle">
+          Shipping production full-stack features, real-time trading &amp; gaming interfaces, containerized infrastructure, and security assessments.
+        </p>
+      </div>
+
+      <article class="experience-card spotlight reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Current Role</span>
+            </div>
+            <h3 class="exp-role">Software Developer</h3>
+            <p class="exp-company">Trivionex AI Solutions &middot; <span>Online Casino &amp; Gaming Platform</span></p>
+          </div>
+          <div class="exp-meta">
+            <span class="mono-pill">Sep 2025 – Present</span>
+          </div>
+        </div>
+
+        <ul class="exp-list">
+          <li>
+            Developed and maintained a scalable full-stack online casino and gaming web application using
+            <strong>React 19</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS</strong>,
+            <strong>Express.js</strong>, and <strong>MySQL</strong>.
+          </li>
+          <li>
+            Built interactive real-time casino games, live sports exchange modules, and high-frequency trading UI
+            components using <strong>WebSocket</strong> and <strong>Lightweight Charts</strong>.
+          </li>
+          <li>
+            Engineered secure multi-currency payment workflows (fiat &amp; crypto deposits/withdrawals) and containerized
+            services using <strong>Docker</strong>, <strong>Nginx</strong>, and <strong>GitHub Actions</strong> CI/CD pipelines.
+          </li>
+          <li>
+            Conducted <strong>penetration testing</strong> and web application security assessments to identify
+            potential vulnerabilities, evaluate security controls, and strengthen application security.
+          </li>
+          <li>
+            Engineered cross-platform mobile app support via <strong>Capacitor (Android/iOS)</strong> and optimized
+            real-time state handling, improving UI responsiveness by <strong>~35%</strong> under high concurrent loads.
+          </li>
+        </ul>
+
+        <div class="tag-row">
+          <span class="tech-tag">React 19</span>
+          <span class="tech-tag">TypeScript</span>
+          <span class="tech-tag">Tailwind CSS</span>
+          <span class="tech-tag">Express.js</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">WebSockets</span>
+          <span class="tech-tag">Lightweight Charts</span>
+          <span class="tech-tag">Docker</span>
+          <span class="tech-tag">Nginx</span>
+          <span class="tech-tag">GitHub Actions</span>
+          <span class="tech-tag">Capacitor</span>
+          <span class="tech-tag">Penetration Testing</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section container" id="projects">
+      <div class="section-header section-header--split reveal">
+        <div>
+          <p class="section-eyebrow">02 / Selected Work</p>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            Architectural highlights across real-time sports platforms, modern Next.js e-commerce, and AI-driven threat detection systems.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="realtime" role="tab" aria-selected="false">Real-Time</button>
+          <button type="button" class="filter-btn" data-filter="ecommerce" role="tab" aria-selected="false">E-Commerce</button>
+          <button type="button" class="filter-btn" data-filter="security" role="tab" aria-selected="false">AI &amp; Security</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1: Sports Website -->
+        <article class="project-card spotlight reveal" data-categories="realtime fullstack" data-project-id="sports">
+          <div class="project-visual visual-sports" aria-hidden="true">
+            <div class="mock-scoreboard">
+              <div class="mock-match">
+                <span class="mock-team">KOCHI FC</span>
+                <span class="mock-score">2 : 1</span>
+                <span class="mock-team">THRISSUR</span>
+              </div>
+              <div class="mock-table">
+                <div class="mock-row header"><span>Club</span><span>P</span><span>W</span><span>PTS</span></div>
+                <div class="mock-row"><span>01. Kochi FC</span><span>12</span><span>9</span><span class="accent">29</span></div>
+                <div class="mock-row"><span>02. Malabar XI</span><span>12</span><span>8</span><span>26</span></div>
+                <div class="mock-row"><span>03. Calicut Utd</span><span>12</span><span>7</span><span>23</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="mono-label">PROJECT 01</span>
+              <span class="mono-pill">2025</span>
+            </div>
+            <h3 class="project-title">Sports Website</h3>
+            <p class="project-desc">
+              Centralized sports management platform enabling athletes to discover coaching academies and track live
+              tournaments, fixtures, scores, and point tables in real time.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">React 19</span>
+              <span class="tech-tag">TypeScript</span>
+              <span class="tech-tag">Redux Toolkit</span>
+              <span class="tech-tag">REST APIs</span>
+            </div>
+            <div class="project-footer">
+              <button type="button" class="text-btn open-modal-btn" data-project-id="sports">
+                Case Details
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: E-Commerce Platform -->
+        <article class="project-card spotlight reveal reveal-delay-1" data-categories="ecommerce fullstack" data-project-id="ecommerce">
+          <div class="project-visual visual-ecom" aria-hidden="true">
+            <div class="mock-bar">
+              <span class="mock-badge">NEXT 16</span>
+              <span class="mock-url">storefront/app/catalog</span>
+            </div>
+            <div class="mock-store-grid">
+              <div class="mock-product">
+                <div class="mock-thumb thumb-a"></div>
+                <div class="mock-line w-80"></div>
+                <div class="mock-line w-40 accent-bg"></div>
+              </div>
+              <div class="mock-product">
+                <div class="mock-thumb thumb-b"></div>
+                <div class="mock-line w-70"></div>
+                <div class="mock-line w-50 accent-bg"></div>
+              </div>
+              <div class="mock-cart-pill">
+                <span>Cart &middot; Zustand</span>
+                <span class="accent">CI ✓</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="mono-label">PROJECT 02</span>
+              <span class="mono-pill">2025</span>
+            </div>
+            <h3 class="project-title">E-Commerce Platform</h3>
+            <p class="project-desc">
+              High-performance storefront built on Next.js 16 App Router with Server &amp; Client Components, Zustand
+              cart state, TanStack React Query caching, and automated GitHub Actions CI/CD.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">Next.js 16</span>
+              <span class="tech-tag">React 19</span>
+              <span class="tech-tag">Tailwind v4</span>
+              <span class="tech-tag">Zustand</span>
+              <span class="tech-tag">React Query</span>
+            </div>
+            <div class="project-footer">
+              <span class="project-impact">Automated CI/CD Staging</span>
+              <button type="button" class="text-btn open-modal-btn" data-project-id="ecommerce">
+                Case Details
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: AI Driven Threat Detection & Mitigation -->
+        <article class="project-card spotlight reveal reveal-delay-2" data-categories="realtime security" data-project-id="threat">
+          <div class="project-visual visual-security" aria-hidden="true">
+            <div class="mock-bar">
+              <span class="mock-badge live">● GUARD</span>
+              <span class="mock-url">shield/realtime-scan</span>
+            </div>
+            <div class="mock-threat-panel">
+              <div class="mock-threat-top">
+                <div class="mock-shield-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <div class="mock-threat-stat">
+                  <span class="mock-stat-label">Model Accuracy</span>
+                  <span class="mock-stat-val">96<span class="accent">%</span></span>
+                </div>
+                <div class="mock-usb-tag">USB Live</div>
+              </div>
+              <div class="mock-accuracy-track">
+                <div class="mock-accuracy-fill"></div>
+              </div>
+              <div class="mock-threat-pills">
+                <span class="status-chip chip-safe">Safe</span>
+                <span class="status-chip chip-warn">Suspicious</span>
+                <span class="status-chip chip-danger">Malicious</span>
+              </div>
+            </div>
+            <div class="mock-chart-foot">
+              <span>3+ Scan Modes</span>
+              <span class="accent">15+ Modules</span>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="mono-label">PROJECT 03</span>
+              <span class="mono-pill">2025</span>
+            </div>
+            <h3 class="project-title">AI Driven Threat Detection &amp; Mitigation</h3>
+            <p class="project-desc">
+              AI-driven antivirus desktop system with 3+ scan modes, real-time USB monitoring, Decision Tree &amp;
+              TensorFlow threat classification, a modular PyQt5 GUI, and SQLite scan reporting.
+            </p>
+            <div class="tag-row">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">TensorFlow</span>
+              <span class="tech-tag">Decision Tree</span>
+              <span class="tech-tag">PyQt5</span>
+              <span class="tech-tag">SQLite</span>
+            </div>
+            <div class="project-footer">
+              <span class="project-impact">96% detection accuracy</span>
+              <button type="button" class="text-btn open-modal-btn" data-project-id="threat">
+                Case Details
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section container" id="skills">
+      <div class="section-header section-header--split reveal">
+        <div>
+          <p class="section-eyebrow">03 / Capabilities</p>
+          <h2 class="section-title">Technical Stack</h2>
+          <p class="section-subtitle">
+            Breadth across modern web engineering, containerized deployment, application security, and applied AI/ML fundamentals.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter skills">
+          <button type="button" class="skill-filter-btn active" data-skill-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="skill-filter-btn" data-skill-filter="core" role="tab" aria-selected="false">Core Dev</button>
+          <button type="button" class="skill-filter-btn" data-skill-filter="infra" role="tab" aria-selected="false">DevOps &amp; Sec</button>
+          <button type="button" class="skill-filter-btn" data-skill-filter="ai" role="tab" aria-selected="false">AI &amp; Soft</button>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card spotlight reveal" data-skill-group="core">
+          <div class="skill-card-head">
+            <span class="skill-index">01</span>
+            <h3>Programming Languages</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">C</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="core">
+          <div class="skill-card-head">
+            <span class="skill-index">02</span>
+            <h3>Frontend</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">Next.js</span>
+            <span class="tech-tag">HTML5</span>
+            <span class="tech-tag">CSS3</span>
+            <span class="tech-tag">Tailwind CSS</span>
+            <span class="tech-tag">Bootstrap</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="core">
+          <div class="skill-card-head">
+            <span class="skill-index">03</span>
+            <h3>Backend &amp; APIs</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Express.js</span>
+            <span class="tech-tag">REST APIs</span>
+            <span class="tech-tag">WebSockets</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="core">
+          <div class="skill-card-head">
+            <span class="skill-index">04</span>
+            <h3>Databases</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">SQL</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="infra">
+          <div class="skill-card-head">
+            <span class="skill-index">05</span>
+            <h3>DevOps &amp; Deployment</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Docker</span>
+            <span class="tech-tag">Nginx</span>
+            <span class="tech-tag">GitHub Actions</span>
+            <span class="tech-tag">CI/CD</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="infra">
+          <div class="skill-card-head">
+            <span class="skill-index">06</span>
+            <h3>Testing &amp; Security</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Penetration Testing</span>
+            <span class="tech-tag">Web Application Security Fundamentals</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="infra">
+          <div class="skill-card-head">
+            <span class="skill-index">07</span>
+            <h3>Developer Tools</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Git</span>
+            <span class="tech-tag">GitHub</span>
+            <span class="tech-tag">Jira</span>
+            <span class="tech-tag">VS Code</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="ai">
+          <div class="skill-card-head">
+            <span class="skill-index">08</span>
+            <h3>AI &amp; Machine Learning</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Generative AI</span>
+            <span class="tech-tag">LLM Integration</span>
+            <span class="tech-tag">Machine Learning Fundamentals</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="ai">
+          <div class="skill-card-head">
+            <span class="skill-index">09</span>
+            <h3>Software Engineering</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Application Development</span>
+            <span class="tech-tag">Debugging</span>
+            <span class="tech-tag">Problem-Solving</span>
+            <span class="tech-tag">Software Maintenance</span>
+          </div>
+        </div>
+
+        <div class="skill-card spotlight reveal" data-skill-group="ai">
+          <div class="skill-card-head">
+            <span class="skill-index">10</span>
+            <h3>Soft Skills</h3>
+          </div>
+          <div class="tag-row">
+            <span class="tech-tag">Problem-Solving</span>
+            <span class="tech-tag">Team Collaboration</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education, Certifications & Languages -->
+    <section class="section container" id="education">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">04 / Background</p>
+        <h2 class="section-title">Education &amp; Training</h2>
+      </div>
+
+      <div class="edu-layout">
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content spotlight">
+              <span class="mono-pill">Nov 2021 – Apr 2025</span>
+              <h3>Bachelor of Technology in Computer Science and Engineering</h3>
+              <p>University College of Engineering, Thodupuzha</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content spotlight">
+              <span class="mono-pill">July 2019 – Mar 2021</span>
+              <h3>Higher Secondary (Class XII)</h3>
+              <p>Government Higher Secondary School, Pezhakkappilly</p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content spotlight">
+              <span class="mono-pill">Jun 2018 – Mar 2019</span>
+              <h3>High School (Class X)</h3>
+              <p>Ebenezer Higher Secondary School, Veettoor</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-side reveal reveal-delay-1">
+          <div class="info-card spotlight">
+            <p class="mono-label">CERTIFICATIONS &amp; TRAINING</p>
+            <h3>Data Science &amp; Machine Learning Course</h3>
+            <p class="info-sub">Quest Innovative Solutions</p>
+            <span class="mono-pill">Sep 2025 – Mar 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section container" id="contact">
+      <div class="contact-card spotlight reveal">
+        <div class="contact-left">
+          <p class="section-eyebrow">05 / Contact</p>
+          <h2 class="section-title">Let's build something reliable together.</h2>
+          <p class="section-subtitle">
+            Available for full-stack roles, real-time web engineering, and security-conscious product development.
+            Reach out directly or send a quick message.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-row">
+              <div>
+                <span class="mono-label">EMAIL</span>
+                <a href="mailto:anandhujayan0234@gmail.com" class="contact-value">anandhujayan0234@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="anandhujayan0234@gmail.com" aria-label="Copy email address">
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="mono-label">PHONE</span>
+                <a href="tel:+917736040234" class="contact-value">+91-7736040234</a>
+              </div>
+              <button type="button" class="copy-btn" data-copy="+91-7736040234" aria-label="Copy phone number">
+                Copy
+              </button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <span class="mono-label">LOCATION</span>
+                <span class="contact-value">Ernakulam, Kerala, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://linkedin.com/in/anandhujayan" target="_blank" rel="noopener noreferrer" class="social-link">
+              LinkedIn ↗
+            </a>
+            <a href="https://github.com/Anandhu-Jayan0234" target="_blank" rel="noopener noreferrer" class="social-link">
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="senderName">Name</label>
+            <input type="text" id="senderName" name="name" placeholder="Your name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="senderEmail">Email</label>
+            <input type="email" id="senderEmail" name="email" placeholder="you@company.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="senderMessage">Message</label>
+            <textarea id="senderMessage" name="message" rows="4" placeholder="Tell me about the role or project..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="contactSubmitBtn">
+            <span id="contactSubmitLabel">Send via Gmail</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
+            </svg>
+          </button>
+          <p class="form-note" id="formNote">Opens Gmail in a new tab with your message pre-filled.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer container">
+    <div class="footer-inner">
+      <p>&copy; <span id="currentYear"></span> Anandhu Jayan. Built with HTML, CSS &amp; JavaScript.</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label" id="modalMeta">PROJECT</span>
+          <h3 class="modal-title" id="modalTitle">Project Title</h3>
+        </div>
+        <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6l-12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-summary" id="modalSummary"></p>
+      <ul class="exp-list modal-highlights" id="modalHighlights"></ul>
+      <div class="tag-row" id="modalTags"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
