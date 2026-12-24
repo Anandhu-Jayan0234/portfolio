@@ -8,7 +8,6 @@
 
   const root = document.documentElement;
   const siteHeader = document.getElementById("siteHeader");
-  const scrollProgress = document.getElementById("scrollProgress");
   const themeToggle = document.getElementById("themeToggle");
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
   const mobileDrawer = document.getElementById("mobileDrawer");
@@ -75,12 +74,6 @@
     const scrollY = window.scrollY;
     if (siteHeader) {
       siteHeader.classList.toggle("scrolled", scrollY > 12);
-    }
-
-    if (scrollProgress) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
-      scrollProgress.style.width = `${pct}%`;
     }
 
     let currentId = "";

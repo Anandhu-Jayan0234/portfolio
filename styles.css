@@ -155,18 +155,6 @@ code {
   background: radial-gradient(circle, rgba(56, 189, 248, 0.14), transparent 70%);
 }
 
-/* Scroll Progress */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0%;
-  z-index: 120;
-  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
-  transition: width 0.08s linear;
-}
-
 /* Layout Helpers */
 .container {
   width: min(1160px, calc(100% - 40px));
