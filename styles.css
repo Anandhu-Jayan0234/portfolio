@@ -2016,8 +2016,7 @@ a.contact-value:hover {
 
   .skill-card:nth-child(5),
   .skill-card:nth-child(6),
-  .skill-card:nth-child(9),
-  .skill-card:nth-child(10) {
+  .skill-card:nth-child(9) {
     grid-column: 1 / -1;
   }
 
